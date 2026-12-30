@@ -66,3 +66,41 @@ export function importHistoryJson(raw: string): { ok: boolean; count: number; er
     return { ok: false, count: 0, error: "Không thể đọc tệp JSON." };
   }
 }
+
+const DICTATION_KEY = "toeic:v1:dictation";
+
+export interface DictationProgress {
+  inputs: Record<string, string>;
+  checkedGroups: Record<string, boolean>;
+  updatedAt: string;
+  correctBlanks?: number;
+  totalBlanks?: number;
+}
+
+export function loadAllDictationProgress(): Record<string, DictationProgress> {
+  try {
+    const raw = localStorage.getItem(DICTATION_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function loadDictationProgress(year: number, test: number): DictationProgress | null {
+  const all = loadAllDictationProgress();
+  return all[`${year}-${test}`] ?? null;
+}
+
+export function saveDictationProgress(year: number, test: number, prog: DictationProgress): void {
+  const all = loadAllDictationProgress();
+  all[`${year}-${test}`] = prog;
+  localStorage.setItem(DICTATION_KEY, JSON.stringify(all));
+}
+
+export function clearDictationProgress(year: number, test: number): void {
+  const all = loadAllDictationProgress();
+  delete all[`${year}-${test}`];
+  localStorage.setItem(DICTATION_KEY, JSON.stringify(all));
+}

@@ -636,3 +636,8 @@ h2 {
   font-size: 0.92rem;
   font-weight: 500;
 }
+
+.timer-warn {
+  color: var(--bad-border);
+  font-weight: 700;
+}

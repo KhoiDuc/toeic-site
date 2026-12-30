@@ -1,10 +1,16 @@
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import {
   loadDirHandle,
   pickAudioDirectory,
   resolveAudioFile,
   supportsDirectoryPicker,
 } from "./audio.ts";
+import {
+  clearDictationProgress,
+  loadAllDictationProgress,
+  loadDictationProgress,
+  saveDictationProgress,
+} from "./storage.ts";
 import type {
   DictationGroup,
   DictationIndexData,
@@ -67,6 +73,7 @@ export function DictationHome() {
   if (err) return <div class="panel error">{err}</div>;
   if (!data) return <div class="panel muted">Đang tải danh sách nghe chép...</div>;
   const yearObj = data.years.find((y) => y.year === year) ?? data.years[0];
+  const allProgress = loadAllDictationProgress();
 
   return (
     <div class="stack">
@@ -91,7 +98,9 @@ export function DictationHome() {
       </section>
 
       <section class="grid">
-        {yearObj.tests.map((t) => (
+        {yearObj.tests.map((t) => {
+          const prog = allProgress[`${yearObj.year}-${t.n}`];
+          return (
           <article key={t.n} class="card">
             <div class="card-head">
               <h2>
@@ -101,16 +110,20 @@ export function DictationHome() {
             </div>
             <div class="muted small">
               {t.items} câu | {t.blanks} ô trống
+              {prog && typeof prog.correctBlanks === "number" && (
+                <span> | Đã đúng: {prog.correctBlanks}/{t.blanks}</span>
+              )}
             </div>
             {t.ok ? (
               <a href={`#/dictation/${yearObj.year}/${t.n}`} class="btn">
-                Mở bài nghe chép
+                {prog ? "Tiếp tục nghe chép" : "Mở bài nghe chép"}
               </a>
             ) : (
               <span class="btn disabled">Chưa sẵn sàng</span>
             )}
           </article>
-        ))}
+          );
+        })}
       </section>
     </div>
   );
@@ -127,13 +140,17 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
   const [checkedGroups, setCheckedGroups] = useState<Record<string, boolean>>({});
   const [audioUrls, setAudioUrls] = useState<Record<string, string>>({});
   const [audioErr, setAudioErr] = useState<string>("");
+  const activeGroupRef = useRef<string | null>(null);
+  const audioElsRef = useRef<Record<string, HTMLAudioElement | null>>({});
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canPickDir = supportsDirectoryPicker();
 
   useEffect(() => {
     setData(null);
     setErr("");
-    setInputs({});
-    setCheckedGroups({});
+    const saved = loadDictationProgress(year, test);
+    setInputs(saved?.inputs ?? {});
+    setCheckedGroups(saved?.checkedGroups ?? {});
     setRevealAll(false);
     setAudioErr("");
     Object.values(audioUrls).forEach((u) => URL.revokeObjectURL(u));
@@ -148,6 +165,60 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
       .then((d) => setData(d))
       .catch((e) => setErr(`Không tải được dữ liệu nghe chép: ${String(e)}`));
   }, [year, test]);
+
+  useEffect(() => {
+    if (!data) return;
+    if (Object.keys(inputs).length === 0 && Object.keys(checkedGroups).length === 0) return;
+    let correctBlanks = 0;
+    for (const p of data.parts) {
+      for (const g of p.groups) {
+        if (!checkedGroups[g.id]) continue;
+        for (const it of g.items) {
+          it.parts.forEach((seg, pIdx) => {
+            if (typeof seg === "string") return;
+            const val = inputs[`${g.id}:${it.i}:${pIdx}`] ?? "";
+            if (normWord(val) === normWord(seg.b)) correctBlanks += 1;
+          });
+        }
+      }
+    }
+    const timer = window.setTimeout(() => {
+      saveDictationProgress(year, test, {
+        inputs,
+        checkedGroups,
+        updatedAt: new Date().toISOString(),
+        correctBlanks,
+        totalBlanks: data.blanks,
+      });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [inputs, checkedGroups, data, year, test]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.code === "Space") {
+        e.preventDefault();
+        const gid = activeGroupRef.current;
+        const el = gid ? audioElsRef.current[gid] : Object.values(audioElsRef.current).find(Boolean);
+        if (el) {
+          if (el.paused) el.play().catch(() => {});
+          else el.pause();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  function focusNextInput(current: HTMLInputElement) {
+    const root = containerRef.current;
+    if (!root) return;
+    const list = Array.from(root.querySelectorAll<HTMLInputElement>("input.dict-input, input.dict-full-input"));
+    const idx = list.indexOf(current);
+    if (idx >= 0 && idx + 1 < list.length) {
+      list[idx + 1].focus();
+    }
+  }
 
   useEffect(() => {
     if (!canPickDir) return;
@@ -192,14 +263,15 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
   }
 
   return (
-    <div class="stack">
+    <div class="stack" ref={containerRef}>
       <section class="panel test-header">
         <div>
           <h1>
             Nghe chép {year} - Test {String(test).padStart(2, "0")}
           </h1>
           <div class="muted small">
-            {data.items} câu | {data.blanks} ô trống
+            {data.items} câu | {data.blanks} ô trống | Phím tắt: <code>Enter</code> sang ô kế,{" "}
+            <code>Ctrl+Space</code> phát/dừng audio
           </div>
         </div>
         <div class="header-actions">
@@ -261,6 +333,18 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
             />
             Hiện đáp án & bản dịch
           </label>
+          <button
+            type="button"
+            class="btn btn-small"
+            onClick={() => {
+              if (!confirm("Xóa toàn bộ tiến độ nghe chép của đề này?")) return;
+              clearDictationProgress(year, test);
+              setInputs({});
+              setCheckedGroups({});
+            }}
+          >
+            Đặt lại
+          </button>
         </div>
       </section>
 
@@ -312,7 +396,19 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                 </div>
               </div>
 
-              {url && <audio controls src={url} class="audio-el" />}
+              {url && (
+                <audio
+                  controls
+                  src={url}
+                  class="audio-el"
+                  ref={(el) => {
+                    audioElsRef.current[grp.id] = el;
+                  }}
+                  onPlay={() => {
+                    activeGroupRef.current = grp.id;
+                  }}
+                />
+              )}
 
               <div class="stack">
                 {grp.items.map((item) => {
@@ -348,6 +444,15 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                                         const v = (e.currentTarget as HTMLInputElement).value;
                                         setInputs((prev) => ({ ...prev, [key]: v }));
                                       }}
+                                      onFocus={() => {
+                                        activeGroupRef.current = grp.id;
+                                      }}
+                                      onKeyDown={(e) => {
+                                        if (e.key === "Enter") {
+                                          e.preventDefault();
+                                          focusNextInput(e.currentTarget);
+                                        }
+                                      }}
                                       aria-label={`Câu ${item.i} ô trống`}
                                     />
                                     {checked && !ok && <span class="dict-ans">{part.b}</span>}
@@ -365,6 +470,15 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                                 onInput={(e) => {
                                   const v = (e.currentTarget as HTMLInputElement).value;
                                   setInputs((prev) => ({ ...prev, [fullKey]: v }));
+                                }}
+                                onFocus={() => {
+                                  activeGroupRef.current = grp.id;
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    e.preventDefault();
+                                    focusNextInput(e.currentTarget);
+                                  }
                                 }}
                               />
                               {checked && (

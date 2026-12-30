@@ -23,6 +23,7 @@ import type {
 type Route =
   | { page: "home" }
   | { page: "history" }
+  | { page: "wrong" }
   | { page: "dictation-home" }
   | { page: "dictation-test"; year: number; test: number }
   | { page: "test"; year: number; test: number; skill: SkillKind; reviewId?: string };
@@ -30,6 +31,7 @@ type Route =
 function parseHash(): Route {
   const h = location.hash.replace(/^#\/?/, "");
   if (h === "history") return { page: "history" };
+  if (h === "wrong") return { page: "wrong" };
   if (h === "dictation") return { page: "dictation-home" };
   const dm = h.match(/^dictation\/(\d{4})\/(\d+)$/);
   if (dm) return { page: "dictation-test", year: Number(dm[1]), test: Number(dm[2]) };
@@ -100,6 +102,9 @@ export function App() {
           >
             Nghe chép
           </a>
+          <a href="#/wrong" class={route.page === "wrong" ? "active" : ""}>
+            Câu sai
+          </a>
           <a href="#/history" class={route.page === "history" ? "active" : ""}>
             Lịch sử ({history.length})
           </a>
@@ -120,6 +125,7 @@ export function App() {
         {route.page === "dictation-test" && (
           <DictationTest year={route.year} test={route.test} />
         )}
+        {route.page === "wrong" && <WrongReviewView history={history} />}
         {route.page === "history" && (
           <HistoryView
             history={history}
@@ -257,6 +263,9 @@ function TestView({
   const [onlyWrong, setOnlyWrong] = useState<boolean>(false);
   const [partFilter, setPartFilter] = useState<number | "all">("all");
   const [elapsed, setElapsed] = useState<number>(0);
+  const [timerMode, setTimerMode] = useState<"up" | "down">("up");
+  const timeLimitSec = skill === "listening" ? 45 * 60 : 75 * 60;
+  const remainingSec = Math.max(0, timeLimitSec - elapsed);
 
   useEffect(() => {
     setData(null);
@@ -291,6 +300,13 @@ function TestView({
     const timer = window.setInterval(() => setElapsed((x) => x + 1), 1000);
     return () => window.clearInterval(timer);
   }, [data, submitted]);
+
+  useEffect(() => {
+    if (!data || submitted || timerMode !== "down") return;
+    if (elapsed >= timeLimitSec) {
+      handleSubmit();
+    }
+  }, [elapsed, timerMode, timeLimitSec, data, submitted]);
 
   const skillData: SkillData | null = data ? data[skill] : null;
   const groupsById = useMemo(() => {
@@ -364,10 +380,25 @@ function TestView({
             {skill === "listening" ? "Listening" : "Reading"}
           </h1>
           <div class="muted small">
-            Đã chọn {answeredCount}/{questions.length} câu | Thời gian: {formatDuration(elapsed)}
+            Đã chọn {answeredCount}/{questions.length} câu |{" "}
+            <span class={timerMode === "down" && remainingSec <= 300 && !submitted ? "timer-warn" : ""}>
+              {timerMode === "down" && !submitted
+                ? `Còn lại: ${formatDuration(remainingSec)}`
+                : `Thời gian: ${formatDuration(elapsed)}`}
+            </span>
           </div>
         </div>
         <div class="header-actions">
+          {!submitted && (
+            <button
+              type="button"
+              class="btn btn-small"
+              onClick={() => setTimerMode((m) => (m === "up" ? "down" : "up"))}
+              title="Đổi giữa đếm lên và đếm ngược chuẩn thi thật (45p Listening / 75p Reading)"
+            >
+              {timerMode === "up" ? `Đếm ngược (${skill === "listening" ? "45p" : "75p"})` : "Đếm tự do"}
+            </button>
+          )}
           <button
             type="button"
             class={`btn btn-small ${skill === "listening" ? "btn-primary" : ""}`}
@@ -747,6 +778,231 @@ function HistoryView({
             </tbody>
           </table>
         </section>
+      )}
+    </div>
+  );
+}
+
+interface WrongItem {
+  key: string;
+  year: number;
+  test: number;
+  skill: SkillKind;
+  question: Question;
+  userAnswer: string | null;
+  timestamp: string;
+}
+
+const MASTERED_KEY = "toeic:v1:mastered-wrong";
+
+function loadMastered(): Set<string> {
+  try {
+    const raw = localStorage.getItem(MASTERED_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function saveMastered(s: Set<string>) {
+  localStorage.setItem(MASTERED_KEY, JSON.stringify(Array.from(s)));
+}
+
+function WrongReviewView({ history }: { history: AttemptRecord[] }) {
+  const [items, setItems] = useState<WrongItem[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [skillFilter, setSkillFilter] = useState<"all" | SkillKind>("all");
+  const [mastered, setMastered] = useState<Set<string>>(() => loadMastered());
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      setLoading(true);
+      const uniqueTests = new Map<string, { year: number; test: number }>();
+      for (const rec of history) {
+        uniqueTests.set(`${rec.year}-${rec.test}`, { year: rec.year, test: rec.test });
+      }
+      const cache = new Map<string, TestData>();
+      await Promise.all(
+        Array.from(uniqueTests.entries()).map(async ([k, v]) => {
+          const nn = String(v.test).padStart(2, "0");
+          try {
+            const r = await fetch(assetUrl(`data/${v.year}/test${nn}.json`));
+            if (r.ok) cache.set(k, (await r.json()) as TestData);
+          } catch {
+            // ignore missing
+          }
+        })
+      );
+      if (!active) return;
+
+      // Latest attempt per (year, test, skill, question) determines current wrong status
+      const seen = new Set<string>();
+      const collected: WrongItem[] = [];
+      for (const rec of history) {
+        const td = cache.get(`${rec.year}-${rec.test}`);
+        if (!td) continue;
+        const sd = td[rec.skill];
+        if (!sd || !sd.ok) continue;
+        for (const q of sd.questions) {
+          const qk = `${rec.year}-${rec.test}-${rec.skill}-${q.n}`;
+          if (seen.has(qk)) continue;
+          seen.add(qk);
+          const picked = rec.answers[q.n] ?? null;
+          // Include answered-wrong items (skip completely unanswered to keep review focused)
+          if (picked && picked !== q.answer) {
+            collected.push({
+              key: qk,
+              year: rec.year,
+              test: rec.test,
+              skill: rec.skill,
+              question: q,
+              userAnswer: picked,
+              timestamp: rec.timestamp,
+            });
+          }
+        }
+      }
+      setItems(collected);
+      setLoading(false);
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, [history]);
+
+  const visible = items.filter((it) => {
+    if (mastered.has(it.key)) return false;
+    if (skillFilter !== "all" && it.skill !== skillFilter) return false;
+    return true;
+  });
+
+  function markMastered(key: string) {
+    const next = new Set(mastered);
+    next.add(key);
+    setMastered(next);
+    saveMastered(next);
+  }
+
+  return (
+    <div class="stack">
+      <section class="panel history-toolbar">
+        <div>
+          <h1>Ôn lại câu từng sai</h1>
+          <div class="muted small">
+            Tổng hợp câu đã chọn sai từ các lượt làm bài trong lịch sử ({visible.length} câu cần ôn).
+          </div>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class={`btn btn-small ${skillFilter === "all" ? "btn-primary" : ""}`}
+            onClick={() => setSkillFilter("all")}
+          >
+            Tất cả
+          </button>
+          <button
+            type="button"
+            class={`btn btn-small ${skillFilter === "listening" ? "btn-primary" : ""}`}
+            onClick={() => setSkillFilter("listening")}
+          >
+            Listening
+          </button>
+          <button
+            type="button"
+            class={`btn btn-small ${skillFilter === "reading" ? "btn-primary" : ""}`}
+            onClick={() => setSkillFilter("reading")}
+          >
+            Reading
+          </button>
+          {mastered.size > 0 && (
+            <button
+              type="button"
+              class="btn btn-small"
+              onClick={() => {
+                const empty = new Set<string>();
+                setMastered(empty);
+                saveMastered(empty);
+              }}
+            >
+              Hiện lại đã thuộc ({mastered.size})
+            </button>
+          )}
+        </div>
+      </section>
+
+      {loading ? (
+        <div class="panel muted">Đang tổng hợp câu sai...</div>
+      ) : visible.length === 0 ? (
+        <div class="panel muted">
+          Không còn câu sai nào cần ôn. Làm thêm đề hoặc bấm "Hiện lại đã thuộc" để xem lại.
+        </div>
+      ) : (
+        <div class="stack">
+          {visible.slice(0, 100).map((it) => {
+            const q = it.question;
+            const letters = Object.keys(q.choices).sort();
+            return (
+              <article key={it.key} class="panel q-card q-wrong">
+                <div class="q-head">
+                  <span class="q-num">
+                    {it.year} - T{String(it.test).padStart(2, "0")} -{" "}
+                    {it.skill === "listening" ? "Listening" : "Reading"} - Câu {q.n} (Part {q.part})
+                  </span>
+                  <button
+                    type="button"
+                    class="btn btn-small"
+                    onClick={() => markMastered(it.key)}
+                  >
+                    Đã nắm vững
+                  </button>
+                </div>
+                {q.image && (
+                  <div class="q-image-wrap">
+                    <img src={assetUrl(q.image)} alt={`Câu ${q.n}`} loading="lazy" class="q-image" />
+                  </div>
+                )}
+                {q.stem && (
+                  <div class="q-stem">
+                    {q.stem.en && <div>{q.stem.en}</div>}
+                    {q.stem.vi && <div class="vi">{q.stem.vi}</div>}
+                  </div>
+                )}
+                <div class="choices">
+                  {letters.map((letter) => {
+                    const ch = q.choices[letter];
+                    const isAns = letter === q.answer;
+                    const isPick = letter === it.userAnswer;
+                    const cls = `choice ${isAns ? "is-correct" : isPick ? "is-wrong" : ""}`;
+                    return (
+                      <div key={letter} class={cls}>
+                        <span class="choice-letter">{letter}</span>
+                        <span class="choice-body">
+                          <span>{ch.en}</span>
+                          {ch.vi && <span class="vi block">{ch.vi}</span>}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+                {q.explanation && (
+                  <div class="explanation">
+                    <div class="exp-title">Giải thích</div>
+                    <pre class="exp-text">{q.explanation}</pre>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+          {visible.length > 100 && (
+            <div class="panel muted small">
+              Đang hiển thị 100/{visible.length} câu gần nhất.
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
