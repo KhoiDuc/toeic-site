@@ -89,6 +89,7 @@ export function DictationHome() {
               key={y.year}
               type="button"
               class={`btn btn-small ${y.year === yearObj.year ? "btn-primary" : ""}`}
+              aria-pressed={y.year === yearObj.year}
               onClick={() => setYear(y.year)}
             >
               {y.year}
@@ -278,6 +279,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
           <button
             type="button"
             class={`btn btn-small ${mode === "fill" ? "btn-primary" : ""}`}
+            aria-pressed={mode === "fill"}
             onClick={() => setMode("fill")}
           >
             Bản thường (điền từ)
@@ -285,6 +287,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
           <button
             type="button"
             class={`btn btn-small ${mode === "full" ? "btn-primary" : ""}`}
+            aria-pressed={mode === "full"}
             onClick={() => setMode("full")}
           >
             Bản khó (chép cả câu)
@@ -299,6 +302,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
               key={p.part}
               type="button"
               class={`btn btn-small ${p.part === partObj.part ? "btn-primary" : ""}`}
+              aria-pressed={p.part === partObj.part}
               onClick={() => setActivePart(p.part)}
             >
               Part {p.part}
@@ -373,7 +377,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                     <input
                       type="file"
                       accept="audio/*"
-                      hidden
+                      class="visually-hidden-input"
                       onChange={(e) => {
                         const f = (e.currentTarget as HTMLInputElement).files?.[0];
                         if (!f) return;
@@ -401,6 +405,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                   controls
                   src={url}
                   class="audio-el"
+                  aria-label={`Âm thanh nhóm ${grp.id}`}
                   ref={(el) => {
                     audioElsRef.current[grp.id] = el;
                   }}
@@ -424,7 +429,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                           {mode === "fill" ? (
                             <div class="dict-line">
                               {item.parts.map((part, pIdx) => {
-                                if (typeof part === "string") return <span key={pIdx}>{part}</span>;
+                                if (typeof part === "string") return <span key={pIdx} lang="en">{part}</span>;
                                 const key = `${grp.id}:${item.i}:${pIdx}`;
                                 const val = inputs[key] ?? "";
                                 const ok = normWord(val) === normWord(part.b);
@@ -453,8 +458,11 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                                           focusNextInput(e.currentTarget);
                                         }
                                       }}
-                                      aria-label={`Câu ${item.i} ô trống`}
+                                      aria-label={`Câu ${item.i}, ô trống ${pIdx + 1}`}
+                                      aria-invalid={checked ? !ok : undefined}
                                     />
+                                    {checked && ok && <span aria-hidden="true"> ✓</span>}
+                                    {checked && !ok && <span class="sr-only">Sai, đáp án: {part.b}</span>}
                                     {checked && !ok && <span class="dict-ans">{part.b}</span>}
                                   </span>
                                 );
@@ -465,6 +473,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                               <input
                                 type="text"
                                 class="dict-full-input"
+                                aria-label={`Câu ${item.i}, gõ lại cả câu`}
                                 placeholder="Gõ lại cả câu nghe được..."
                                 value={inputs[fullKey] ?? ""}
                                 onInput={(e) => {
@@ -482,7 +491,7 @@ export function DictationTest({ year, test }: { year: number; test: number }) {
                                 }}
                               />
                               {checked && (
-                                <div class="dict-full-ans">
+                                <div class="dict-full-ans" lang="en">
                                   {fullAns}
                                   {sc && (
                                     <span class="tag" style={{ marginLeft: "8px" }}>

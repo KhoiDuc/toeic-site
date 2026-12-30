@@ -1,7 +1,7 @@
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
-  --border: #cbd5e1;
+  --border: #64748b;
   --text: #0f172a;
   --muted: #475569;
   --accent: #1d4ed8;
@@ -19,7 +19,7 @@
   :root {
     --bg: #0f172a;
     --surface: #1e293b;
-    --border: #334155;
+    --border: #64748b;
     --text: #e2e8f0;
     --muted: #94a3b8;
     --accent: #3b82f6;
@@ -69,6 +69,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   padding: 10px 16px;
   background: var(--surface);
@@ -82,6 +83,7 @@ code {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   font-size: 0.9rem;
 }
@@ -571,7 +573,7 @@ h2 {
 .dict-label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--vi);
   min-width: 34px;
   padding-top: 2px;
 }
@@ -640,4 +642,90 @@ h2 {
 .timer-warn {
   color: var(--bad-border);
   font-weight: 700;
+}
+
+
+/* WCAG 2.2 AA support */
+html {
+  scroll-padding-top: 72px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+audio:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.visually-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.file-label {
+  position: relative;
+}
+
+.file-label:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn,
+.btn-small,
+.nav a,
+.choice,
+.nav-cell,
+.dict-input {
+  min-height: 24px;
+}
+
+.btn-small {
+  min-width: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

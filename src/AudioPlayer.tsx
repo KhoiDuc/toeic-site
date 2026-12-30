@@ -64,7 +64,7 @@ export function AudioPlayer({ audioRelPath }: Props) {
           <input
             type="file"
             accept="audio/*"
-            hidden
+            class="visually-hidden-input"
             onChange={(e) => {
               const file = (e.currentTarget as HTMLInputElement).files?.[0];
               if (!file) return;
@@ -90,7 +90,7 @@ export function AudioPlayer({ audioRelPath }: Props) {
     return (
       <div class="audio-controls">
         {fileName && <div class="audio-file">{fileName}</div>}
-        <audio ref={audioRef} controls src={objUrl ?? undefined} class="audio-el" />
+        <audio ref={audioRef} controls src={objUrl ?? undefined} class="audio-el" aria-label="Âm thanh bài nghe" />
         <div class="audio-row">
           <button type="button" class="btn btn-small" onClick={() => seek(-10)}>
             -10s
@@ -104,6 +104,7 @@ export function AudioPlayer({ audioRelPath }: Props) {
                 key={sp}
                 type="button"
                 class={`btn btn-small ${speed === sp ? "btn-primary" : ""}`}
+                aria-pressed={speed === sp}
                 onClick={() => setSpeed(sp)}
               >
                 {sp}x
@@ -150,7 +151,7 @@ export function AudioPlayer({ audioRelPath }: Props) {
             <input
               type="file"
               accept="audio/*"
-              hidden
+              class="visually-hidden-input"
               onChange={(e) => {
                 const file = (e.currentTarget as HTMLInputElement).files?.[0];
                 if (!file) return;

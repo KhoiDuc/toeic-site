@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { AudioPlayer } from "./AudioPlayer.tsx";
 import { DictationHome, DictationTest } from "./DictationView.tsx";
 import { convertScore, formatDuration } from "./score.ts";
@@ -82,36 +82,69 @@ export function App() {
       .catch((e) => setIndexError(`Không tải được danh sách đề: ${String(e)}`));
   }, []);
 
+  const firstRoute = useRef(true);
+  useEffect(() => {
+    const label =
+      route.page === "home" ? "Đề thi"
+      : route.page === "dictation-home" ? "Nghe chép"
+      : route.page === "dictation-test" ? `Nghe chép ${route.year} Test ${route.test}`
+      : route.page === "wrong" ? "Câu sai"
+      : route.page === "history" ? "Lịch sử"
+      : `TOEIC ${route.year} Test ${String(route.test).padStart(2, "0")} ${route.skill === "listening" ? "Listening" : "Reading"}`;
+    document.title = `${label} - Luyện thi TOEIC`;
+    if (firstRoute.current) {
+      firstRoute.current = false;
+      return;
+    }
+    const h = document.querySelector<HTMLElement>("#main h1");
+    if (h) {
+      h.tabIndex = -1;
+      h.focus();
+    } else {
+      document.getElementById("main")?.focus();
+    }
+  }, [route]);
+
   function navigate(hash: string) {
     location.hash = hash;
   }
 
   return (
     <div class="shell">
+      <a
+        href="#main"
+        class="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Bỏ qua đến nội dung chính
+      </a>
       <header class="topbar">
         <a href="#/" class="brand">
           Luyện thi TOEIC
         </a>
-        <nav class="nav">
-          <a href="#/" class={route.page === "home" ? "active" : ""}>
+        <nav class="nav" aria-label="Điều hướng chính">
+          <a href="#/" class={route.page === "home" ? "active" : ""} aria-current={route.page === "home" ? "page" : undefined}>
             Đề thi
           </a>
           <a
             href="#/dictation"
-            class={route.page === "dictation-home" || route.page === "dictation-test" ? "active" : ""}
+            class={route.page === "dictation-home" || route.page === "dictation-test" ? "active" : ""} aria-current={route.page === "dictation-home" || route.page === "dictation-test" ? "page" : undefined}
           >
             Nghe chép
           </a>
-          <a href="#/wrong" class={route.page === "wrong" ? "active" : ""}>
+          <a href="#/wrong" class={route.page === "wrong" ? "active" : ""} aria-current={route.page === "wrong" ? "page" : undefined}>
             Câu sai
           </a>
-          <a href="#/history" class={route.page === "history" ? "active" : ""}>
+          <a href="#/history" class={route.page === "history" ? "active" : ""} aria-current={route.page === "history" ? "page" : undefined}>
             Lịch sử ({history.length})
           </a>
         </nav>
       </header>
 
-      <main class="main">
+      <main class="main" id="main" tabIndex={-1}>
         {route.page === "home" && (
           <HomeView
             data={indexData}
@@ -168,7 +201,7 @@ function HomeView({
   onSelectYear: (y: number) => void;
   history: AttemptRecord[];
 }) {
-  if (error) return <div class="panel error">{error}</div>;
+  if (error) return <div class="panel error" role="alert">{error}</div>;
   if (!data) return <div class="panel muted">Đang tải danh sách đề...</div>;
 
   const yearObj = data.years.find((y) => y.year === selectedYear) ?? data.years[0];
@@ -182,13 +215,12 @@ function HomeView({
   return (
     <div class="stack">
       <section class="panel">
-        <div class="year-tabs" role="tablist" aria-label="Chọn năm">
+        <div class="year-tabs" role="group" aria-label="Chọn năm">
           {data.years.map((y) => (
             <button
               key={y.year}
               type="button"
-              role="tab"
-              aria-selected={y.year === yearObj.year}
+              aria-pressed={y.year === yearObj.year}
               class={`btn btn-small ${y.year === yearObj.year ? "btn-primary" : ""}`}
               onClick={() => onSelectYear(y.year)}
             >
@@ -308,6 +340,13 @@ function TestView({
     }
   }, [elapsed, timerMode, timeLimitSec, data, submitted]);
 
+  const [timerMsg, setTimerMsg] = useState<string>("");
+  useEffect(() => {
+    if (timerMode !== "down" || submitted || !data) return;
+    if (remainingSec === 300) setTimerMsg("Còn 5 phút.");
+    else if (remainingSec === 60) setTimerMsg("Còn 1 phút.");
+  }, [remainingSec, timerMode, submitted, data]);
+
   const skillData: SkillData | null = data ? data[skill] : null;
   const groupsById = useMemo(() => {
     const map = new Map<string, Group>();
@@ -315,7 +354,7 @@ function TestView({
     return map;
   }, [skillData]);
 
-  if (error) return <div class="panel error">{error}</div>;
+  if (error) return <div class="panel error" role="alert">{error}</div>;
   if (!data || !skillData) return <div class="panel muted">Đang tải đề thi...</div>;
   if (!skillData.ok) {
     return (
@@ -383,7 +422,7 @@ function TestView({
             Đã chọn {answeredCount}/{questions.length} câu |{" "}
             <span class={timerMode === "down" && remainingSec <= 300 && !submitted ? "timer-warn" : ""}>
               {timerMode === "down" && !submitted
-                ? `Còn lại: ${formatDuration(remainingSec)}`
+                ? `Còn lại: ${formatDuration(remainingSec)}${remainingSec <= 300 ? " (sắp hết giờ)" : ""}`
                 : `Thời gian: ${formatDuration(elapsed)}`}
             </span>
           </div>
@@ -402,6 +441,7 @@ function TestView({
           <button
             type="button"
             class={`btn btn-small ${skill === "listening" ? "btn-primary" : ""}`}
+            aria-pressed={skill === "listening"}
             onClick={() => onSwitchSkill("listening")}
           >
             Listening
@@ -409,6 +449,7 @@ function TestView({
           <button
             type="button"
             class={`btn btn-small ${skill === "reading" ? "btn-primary" : ""}`}
+            aria-pressed={skill === "reading"}
             onClick={() => onSwitchSkill("reading")}
           >
             Reading
@@ -416,10 +457,12 @@ function TestView({
         </div>
       </section>
 
+      <div class="sr-only" role="status" aria-live="polite">{timerMsg}</div>
+
       {skill === "listening" && <AudioPlayer audioRelPath={data.audio} />}
 
       {submitted && (
-        <section class="panel result-box">
+        <section class="panel result-box" role="status">
           <div>
             <strong>
               Kết quả: {submitted.correct}/{submitted.total} câu đúng
@@ -450,6 +493,7 @@ function TestView({
           <button
             type="button"
             class={`btn btn-small ${partFilter === "all" ? "btn-primary" : ""}`}
+            aria-pressed={partFilter === "all"}
             onClick={() => setPartFilter("all")}
           >
             Tất cả
@@ -459,6 +503,7 @@ function TestView({
               key={p}
               type="button"
               class={`btn btn-small ${partFilter === p ? "btn-primary" : ""}`}
+              aria-pressed={partFilter === p}
               onClick={() => setPartFilter(p)}
             >
               Part {p}
@@ -577,7 +622,7 @@ function GroupBox({
       <div class="transcript">
         {(group.transcript ?? []).map((turn, idx) => (
           <div key={idx} class="turn">
-            <div>{turn.en}</div>
+            <div lang="en">{turn.en}</div>
             {turn.vi && <div class="vi">{turn.vi}</div>}
           </div>
         ))}
@@ -604,24 +649,25 @@ function QuestionCard({
   return (
     <article class={`panel q-card ${isCorrect ? "q-correct" : isWrong ? "q-wrong" : ""}`}>
       <div class="q-head">
-        <span class="q-num">Câu {q.n}</span>
+        <span class="q-num" id={`q-label-${q.n}`}>Câu {q.n}</span>
         <span class="tag">Part {q.part}</span>
+        {submitted && <span class="sr-only">{!selected ? "Chưa trả lời" : isCorrect ? "Đúng" : "Sai"}</span>}
       </div>
 
       {q.image && (
         <div class="q-image-wrap">
-          <img src={assetUrl(q.image)} alt={`Câu ${q.n}`} loading="lazy" class="q-image" />
+          <img src={assetUrl(q.image)} alt={`Hình câu ${q.n}, Part ${q.part}`} loading="lazy" class="q-image" />
         </div>
       )}
 
       {q.stem && (q.part >= 3 || submitted) && (
         <div class="q-stem">
-          {q.stem.en && <div>{q.stem.en}</div>}
+          {q.stem.en && <div lang="en">{q.stem.en}</div>}
           {submitted && q.stem.vi && <div class="vi">{q.stem.vi}</div>}
         </div>
       )}
 
-      <div class="choices">
+      <div class="choices" role="group" aria-labelledby={`q-label-${q.n}`}>
         {letters.map((letter) => {
           const ch = q.choices[letter];
           const chosen = selected === letter;
@@ -637,14 +683,20 @@ function QuestionCard({
               key={letter}
               type="button"
               class={cls}
+              aria-pressed={chosen}
               onClick={() => onSelect(letter)}
               disabled={submitted}
             >
               <span class="choice-letter">{letter}</span>
+              {submitted && correctChoice && <span class="sr-only">Đáp án đúng. </span>}
+              {submitted && wrongChoice && <span class="sr-only">Bạn chọn sai. </span>}
+              {submitted && (correctChoice || wrongChoice) && (
+                <span aria-hidden="true">{correctChoice ? "✓" : "✗"}</span>
+              )}
               <span class="choice-body">
                 {showText ? (
                   <>
-                    <span>{ch.en}</span>
+                    <span lang="en">{ch.en}</span>
                     {submitted && ch.vi && <span class="vi block">{ch.vi}</span>}
                   </>
                 ) : (
@@ -700,7 +752,7 @@ function HistoryView({
             <input
               type="file"
               accept="application/json"
-              hidden
+              class="visually-hidden-input"
               onChange={async (e) => {
                 const file = (e.currentTarget as HTMLInputElement).files?.[0];
                 if (!file) return;
@@ -730,7 +782,7 @@ function HistoryView({
         </div>
       </section>
 
-      {msg && <div class="panel small">{msg}</div>}
+      {msg && <div class="panel small" role="status">{msg}</div>}
 
       {history.length === 0 ? (
         <div class="panel muted">Chưa có lượt làm bài nào.</div>
@@ -900,6 +952,7 @@ function WrongReviewView({ history }: { history: AttemptRecord[] }) {
           <button
             type="button"
             class={`btn btn-small ${skillFilter === "all" ? "btn-primary" : ""}`}
+            aria-pressed={skillFilter === "all"}
             onClick={() => setSkillFilter("all")}
           >
             Tất cả
@@ -907,6 +960,7 @@ function WrongReviewView({ history }: { history: AttemptRecord[] }) {
           <button
             type="button"
             class={`btn btn-small ${skillFilter === "listening" ? "btn-primary" : ""}`}
+            aria-pressed={skillFilter === "listening"}
             onClick={() => setSkillFilter("listening")}
           >
             Listening
@@ -914,6 +968,7 @@ function WrongReviewView({ history }: { history: AttemptRecord[] }) {
           <button
             type="button"
             class={`btn btn-small ${skillFilter === "reading" ? "btn-primary" : ""}`}
+            aria-pressed={skillFilter === "reading"}
             onClick={() => setSkillFilter("reading")}
           >
             Reading
@@ -962,12 +1017,12 @@ function WrongReviewView({ history }: { history: AttemptRecord[] }) {
                 </div>
                 {q.image && (
                   <div class="q-image-wrap">
-                    <img src={assetUrl(q.image)} alt={`Câu ${q.n}`} loading="lazy" class="q-image" />
+                    <img src={assetUrl(q.image)} alt={`Hình câu ${q.n}, Part ${q.part}`} loading="lazy" class="q-image" />
                   </div>
                 )}
                 {q.stem && (
                   <div class="q-stem">
-                    {q.stem.en && <div>{q.stem.en}</div>}
+                    {q.stem.en && <div lang="en">{q.stem.en}</div>}
                     {q.stem.vi && <div class="vi">{q.stem.vi}</div>}
                   </div>
                 )}
@@ -981,7 +1036,7 @@ function WrongReviewView({ history }: { history: AttemptRecord[] }) {
                       <div key={letter} class={cls}>
                         <span class="choice-letter">{letter}</span>
                         <span class="choice-body">
-                          <span>{ch.en}</span>
+                          <span lang="en">{ch.en}</span>
                           {ch.vi && <span class="vi block">{ch.vi}</span>}
                         </span>
                       </div>
