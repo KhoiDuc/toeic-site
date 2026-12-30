@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { AudioPlayer } from "./AudioPlayer.tsx";
+import { DictationHome, DictationTest } from "./DictationView.tsx";
 import { convertScore, formatDuration } from "./score.ts";
 import {
   clearHistory,
@@ -22,11 +23,16 @@ import type {
 type Route =
   | { page: "home" }
   | { page: "history" }
+  | { page: "dictation-home" }
+  | { page: "dictation-test"; year: number; test: number }
   | { page: "test"; year: number; test: number; skill: SkillKind; reviewId?: string };
 
 function parseHash(): Route {
   const h = location.hash.replace(/^#\/?/, "");
   if (h === "history") return { page: "history" };
+  if (h === "dictation") return { page: "dictation-home" };
+  const dm = h.match(/^dictation\/(\d{4})\/(\d+)$/);
+  if (dm) return { page: "dictation-test", year: Number(dm[1]), test: Number(dm[2]) };
   const m = h.match(/^test\/(\d{4})\/(\d+)(?:\/(listening|reading))?(?:\/review\/([^/]+))?$/);
   if (m) {
     return {
@@ -86,7 +92,13 @@ export function App() {
         </a>
         <nav class="nav">
           <a href="#/" class={route.page === "home" ? "active" : ""}>
-            Danh sách đề
+            Đề thi
+          </a>
+          <a
+            href="#/dictation"
+            class={route.page === "dictation-home" || route.page === "dictation-test" ? "active" : ""}
+          >
+            Nghe chép
           </a>
           <a href="#/history" class={route.page === "history" ? "active" : ""}>
             Lịch sử ({history.length})
@@ -103,6 +115,10 @@ export function App() {
             onSelectYear={setSelectedYear}
             history={history}
           />
+        )}
+        {route.page === "dictation-home" && <DictationHome />}
+        {route.page === "dictation-test" && (
+          <DictationTest year={route.year} test={route.test} />
         )}
         {route.page === "history" && (
           <HistoryView

@@ -544,3 +544,95 @@ h2 {
   text-align: left;
   white-space: nowrap;
 }
+
+.dict-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.dict-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dict-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dict-idx {
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-width: 24px;
+  padding-top: 3px;
+}
+
+.dict-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 34px;
+  padding-top: 2px;
+}
+
+.dict-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dict-line {
+  line-height: 2;
+  font-size: 0.94rem;
+}
+
+.dict-blank-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0 2px;
+}
+
+.dict-input {
+  padding: 2px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.dict-input.is-correct {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.dict-input.is-wrong {
+  border-color: var(--bad-border);
+  background: var(--bad-bg);
+  color: var(--bad-text);
+}
+
+.dict-ans {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ok-text);
+}
+
+.dict-full-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.dict-full-ans {
+  font-size: 0.92rem;
+  font-weight: 500;
+}

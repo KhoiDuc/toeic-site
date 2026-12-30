@@ -81,3 +81,44 @@ export interface AttemptRecord {
   scaledScore: number;
   elapsedSec: number;
 }
+
+export type DictationPartSegment = string | { b: string };
+
+export interface DictationItem {
+  i: number;
+  label?: string;
+  parts: DictationPartSegment[];
+  vi?: string;
+}
+
+export interface DictationGroup {
+  id: string;
+  items: DictationItem[];
+}
+
+export interface DictationPart {
+  part: number;
+  groups: DictationGroup[];
+}
+
+export interface DictationTestData {
+  ok: boolean;
+  year: number;
+  test: number;
+  items: number;
+  blanks: number;
+  audioDir: string | null;
+  parts: DictationPart[];
+}
+
+export interface DictationIndexTest {
+  n: number;
+  ok: boolean;
+  items: number;
+  blanks: number;
+  audioDir: string | null;
+}
+
+export interface DictationIndexData {
+  years: Array<{ year: number; tests: DictationIndexTest[] }>;
+}
