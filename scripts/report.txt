@@ -1,0 +1,226 @@
+2019 T01 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2019 T01 reading   PASS q=100 grp=19 vi=97.0% exp=74 txMis=0 imgs=0
+    ~ Q138: table A vs text cue D (table and green agree; cue is noisy)
+2019 T02 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2019 T02 reading   PASS q=100 grp=19 vi=95.0% exp=68 txMis=0 imgs=0
+2019 T03 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2019 T03 reading   PASS q=100 grp=19 vi=96.0% exp=77 txMis=0 imgs=0
+2019 T04 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2019 T04 reading   PASS q=100 grp=19 vi=94.8% exp=75 txMis=0 imgs=0
+2019 T05 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2019 T05 reading   PASS q=100 grp=19 vi=97.0% exp=71 txMis=0 imgs=0
+2019 T06 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2019 T06 reading   PASS q=100 grp=19 vi=96.0% exp=71 txMis=0 imgs=0
+2019 T07 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2019 T07 reading   PASS q=100 grp=19 vi=97.0% exp=78 txMis=0 imgs=0
+2019 T08 listening PASS q=100 grp=23 vi=97.6% exp=69 txMis=0 imgs=6
+2019 T08 reading   PASS q=100 grp=19 vi=97.2% exp=76 txMis=0 imgs=0
+    ~ Q166: table B vs text cue C (table and green agree; cue is noisy)
+2019 T09 listening PASS q=100 grp=23 vi=99.5% exp=69 txMis=0 imgs=6
+2019 T09 reading   PASS q=100 grp=19 vi=96.0% exp=77 txMis=0 imgs=0
+2019 T10 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2019 T10 reading   PASS q=100 grp=19 vi=94.0% exp=74 txMis=0 imgs=0
+2020 T01 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2020 T01 reading   PASS q=100 grp=19 vi=97.0% exp=69 txMis=0 imgs=0
+2020 T02 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2020 T02 reading   PASS q=100 grp=19 vi=98.0% exp=77 txMis=0 imgs=0
+2020 T03 listening PASS q=100 grp=23 vi=98.7% exp=69 txMis=0 imgs=6
+2020 T03 reading   PASS q=100 grp=19 vi=98.0% exp=76 txMis=0 imgs=0
+2020 T04 listening PASS q=100 grp=23 vi=99.2% exp=69 txMis=0 imgs=6
+2020 T04 reading   PASS q=100 grp=19 vi=97.0% exp=72 txMis=0 imgs=0
+2020 T05 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2020 T05 reading   PASS q=100 grp=19 vi=95.0% exp=74 txMis=0 imgs=0
+2020 T06 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2020 T06 reading   PASS q=100 grp=19 vi=97.0% exp=72 txMis=0 imgs=0
+2020 T07 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2020 T07 reading   PASS q=100 grp=19 vi=97.0% exp=71 txMis=0 imgs=0
+2020 T08 listening PASS q=100 grp=23 vi=97.6% exp=69 txMis=0 imgs=6
+2020 T08 reading   PASS q=100 grp=19 vi=97.0% exp=77 txMis=0 imgs=0
+2020 T09 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+    ~ Q78: table B vs text cue C (table and green agree; cue is noisy)
+2020 T09 reading   PASS q=100 grp=19 vi=98.0% exp=68 txMis=0 imgs=0
+2020 T10 listening PASS q=100 grp=23 vi=96.8% exp=69 txMis=0 imgs=6
+2020 T10 reading   PASS q=100 grp=19 vi=98.0% exp=71 txMis=0 imgs=0
+2021 T01 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2021 T01 reading   PASS q=100 grp=19 vi=98.0% exp=66 txMis=0 imgs=0
+    ~ Q114: table A vs text cue C (table and green agree; cue is noisy)
+2021 T02 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2021 T02 reading   PASS q=100 grp=19 vi=95.2% exp=74 txMis=0 imgs=0
+2021 T03 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2021 T03 reading   PASS q=100 grp=19 vi=97.0% exp=73 txMis=0 imgs=0
+2021 T04 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2021 T04 reading   PASS q=100 grp=19 vi=97.0% exp=73 txMis=0 imgs=0
+2021 T05 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2021 T05 reading   PASS q=100 grp=19 vi=96.0% exp=69 txMis=0 imgs=0
+2022 T01 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2022 T01 reading   PASS q=100 grp=19 vi=94.0% exp=68 txMis=0 imgs=0
+    ~ Q132: table B vs text cue D (table and green agree; cue is noisy)
+    ~ Q138: table C vs text cue B (table and green agree; cue is noisy)
+    ~ Q146: table C vs text cue D (table and green agree; cue is noisy)
+2022 T02 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2022 T02 reading   PASS q=100 grp=19 vi=96.0% exp=75 txMis=0 imgs=0
+    ~ Q105: table A vs text cue B (table and green agree; cue is noisy)
+2022 T03 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2022 T03 reading   PASS q=100 grp=19 vi=96.0% exp=82 txMis=0 imgs=0
+    ~ Q134: table D vs text cue A (table and green agree; cue is noisy)
+    ~ Q141: table D vs text cue C (table and green agree; cue is noisy)
+    ~ Q146: table B vs text cue A (table and green agree; cue is noisy)
+2022 T04 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2022 T04 reading   PASS q=100 grp=19 vi=97.0% exp=76 txMis=0 imgs=0
+2022 T05 listening PASS q=100 grp=23 vi=96.8% exp=69 txMis=0 imgs=6
+2022 T05 reading   PASS q=100 grp=19 vi=97.5% exp=69 txMis=0 imgs=0
+2022 T06 listening PASS q=100 grp=23 vi=96.8% exp=69 txMis=0 imgs=6
+2022 T06 reading   PASS q=100 grp=19 vi=98.0% exp=86 txMis=0 imgs=0
+2022 T07 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2022 T07 reading   PASS q=100 grp=19 vi=95.0% exp=78 txMis=0 imgs=0
+2022 T08 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2022 T08 reading   PASS q=100 grp=19 vi=96.0% exp=77 txMis=0 imgs=0
+2022 T09 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2022 T09 reading   PASS q=100 grp=19 vi=96.8% exp=70 txMis=0 imgs=0
+2022 T10 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2022 T10 reading   PASS q=100 grp=19 vi=96.5% exp=74 txMis=0 imgs=0
+    ~ Q104: table D vs text cue C (table and green agree; cue is noisy)
+2023 T01 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+    ~ Q36: table A vs text cue C (table and green agree; cue is noisy)
+2023 T01 reading   PASS q=100 grp=19 vi=95.0% exp=72 txMis=0 imgs=0
+    ~ Q134: table A vs text cue C (table and green agree; cue is noisy)
+    ~ Q141: table D vs text cue A (table and green agree; cue is noisy)
+2023 T02 listening PASS q=100 grp=23 vi=97.6% exp=69 txMis=0 imgs=6
+    ~ Q63: table B vs text cue D (table and green agree; cue is noisy)
+2023 T02 reading   PASS q=100 grp=19 vi=97.0% exp=74 txMis=0 imgs=0
+    ~ Q132: table B vs text cue D (table and green agree; cue is noisy)
+    ~ Q134: table A vs text cue C (table and green agree; cue is noisy)
+    ~ Q138: table C vs text cue A (table and green agree; cue is noisy)
+    ~ Q142: table A vs text cue D (table and green agree; cue is noisy)
+    ~ Q145: table B vs text cue D (table and green agree; cue is noisy)
+2023 T03 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2023 T03 reading   PASS q=100 grp=19 vi=96.0% exp=77 txMis=0 imgs=0
+2023 T04 listening PASS q=100 grp=23 vi=99.5% exp=69 txMis=0 imgs=6
+2023 T04 reading   PASS q=100 grp=19 vi=97.0% exp=73 txMis=0 imgs=0
+2023 T05 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2023 T05 reading   PASS q=100 grp=19 vi=97.0% exp=75 txMis=0 imgs=0
+    ~ Q135: table A vs text cue C (table and green agree; cue is noisy)
+2023 T06 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2023 T06 reading   PASS q=100 grp=19 vi=97.0% exp=78 txMis=0 imgs=0
+2023 T07 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2023 T07 reading   PASS q=100 grp=19 vi=97.0% exp=82 txMis=0 imgs=0
+2023 T08 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+    ~ Q93: table C vs text cue D (table and green agree; cue is noisy)
+2023 T08 reading   PASS q=100 grp=19 vi=96.0% exp=74 txMis=0 imgs=0
+2023 T09 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2023 T09 reading   PASS q=100 grp=19 vi=95.0% exp=81 txMis=0 imgs=0
+2023 T10 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2023 T10 reading   PASS q=100 grp=19 vi=97.0% exp=72 txMis=0 imgs=0
+    ~ Q143: table D vs text cue B (table and green agree; cue is noisy)
+2024 T01 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2024 T01 reading   PASS q=100 grp=19 vi=98.0% exp=76 txMis=0 imgs=0
+2024 T02 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2024 T02 reading   PASS q=100 grp=19 vi=98.0% exp=78 txMis=0 imgs=0
+2024 T03 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2024 T03 reading   PASS q=100 grp=19 vi=94.2% exp=68 txMis=0 imgs=0
+2024 T04 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2024 T04 reading   PASS q=100 grp=19 vi=97.0% exp=73 txMis=0 imgs=0
+    ~ Q126: table B vs text cue D (table and green agree; cue is noisy)
+2024 T05 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2024 T05 reading   PASS q=100 grp=19 vi=98.0% exp=73 txMis=0 imgs=0
+2024 T06 listening PASS q=100 grp=23 vi=97.9% exp=70 txMis=0 imgs=6
+2024 T06 reading   PASS q=100 grp=19 vi=96.0% exp=69 txMis=0 imgs=0
+2024 T07 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2024 T07 reading   PASS q=100 grp=19 vi=97.0% exp=71 txMis=0 imgs=0
+2024 T08 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+    ~ Q34: table B vs text cue C (table and green agree; cue is noisy)
+2024 T08 reading   PASS q=100 grp=19 vi=98.0% exp=71 txMis=0 imgs=0
+2024 T09 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2024 T09 reading   PASS q=100 grp=19 vi=97.0% exp=79 txMis=0 imgs=0
+2024 T10 listening PASS q=100 grp=23 vi=97.9% exp=70 txMis=0 imgs=6
+2024 T10 reading   PASS q=100 grp=19 vi=98.0% exp=83 txMis=0 imgs=0
+    ~ Q126: table D vs text cue B (table and green agree; cue is noisy)
+2025 T01 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2025 T01 reading   PASS q=100 grp=19 vi=97.0% exp=72 txMis=0 imgs=0
+    ~ Q121: table B vs text cue D (table and green agree; cue is noisy)
+    ~ Q141: table B vs text cue D (table and green agree; cue is noisy)
+    ~ Q144: table D vs text cue A (table and green agree; cue is noisy)
+2025 T02 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+    ~ Q45: table A vs text cue B (table and green agree; cue is noisy)
+2025 T02 reading   PASS q=100 grp=19 vi=95.0% exp=71 txMis=0 imgs=0
+    ~ Q133: table D vs text cue C (table and green agree; cue is noisy)
+    ~ Q138: table B vs text cue D (table and green agree; cue is noisy)
+    ~ Q145: table C vs text cue A (table and green agree; cue is noisy)
+2025 T03 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2025 T03 reading   PASS q=100 grp=19 vi=97.0% exp=74 txMis=0 imgs=0
+    ~ Q133: table C vs text cue D (table and green agree; cue is noisy)
+    ~ Q136: table A vs text cue C (table and green agree; cue is noisy)
+    ~ Q138: table C vs text cue D (table and green agree; cue is noisy)
+    ~ Q146: table D vs text cue C (table and green agree; cue is noisy)
+2025 T04 listening PASS q=100 grp=23 vi=96.8% exp=69 txMis=0 imgs=6
+2025 T04 reading   PASS q=100 grp=19 vi=96.0% exp=70 txMis=0 imgs=0
+2025 T05 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2025 T05 reading   PASS q=100 grp=19 vi=96.0% exp=73 txMis=0 imgs=0
+2025 T06 listening PASS q=100 grp=23 vi=97.1% exp=69 txMis=0 imgs=6
+2025 T06 reading   PASS q=100 grp=19 vi=98.0% exp=75 txMis=0 imgs=0
+    ~ Q120: table A vs text cue B (table and green agree; cue is noisy)
+    ~ Q137: table B vs text cue C (table and green agree; cue is noisy)
+    ~ Q142: table C vs text cue A (table and green agree; cue is noisy)
+2025 T07 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2025 T07 reading   PASS q=100 grp=19 vi=95.0% exp=72 txMis=0 imgs=0
+    ~ Q138: table C vs text cue D (table and green agree; cue is noisy)
+    ~ Q141: table A vs text cue B (table and green agree; cue is noisy)
+    ~ Q146: table A vs text cue B (table and green agree; cue is noisy)
+2025 T08 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2025 T08 reading   PASS q=100 grp=19 vi=96.0% exp=72 txMis=0 imgs=0
+    ~ Q146: table D vs text cue C (table and green agree; cue is noisy)
+2025 T09 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2025 T09 reading   PASS q=100 grp=19 vi=96.0% exp=73 txMis=0 imgs=0
+    ~ Q138: table A vs text cue C (table and green agree; cue is noisy)
+    ~ Q146: table D vs text cue C (table and green agree; cue is noisy)
+2025 T10 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2025 T10 reading   PASS q=100 grp=19 vi=98.0% exp=77 txMis=0 imgs=0
+    ~ Q133: table D vs text cue C (table and green agree; cue is noisy)
+    ~ Q138: table D vs text cue B (table and green agree; cue is noisy)
+    ~ Q146: table B vs text cue A (table and green agree; cue is noisy)
+    ~ Q170: table A vs text cue D (table and green agree; cue is noisy)
+2026 T01 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2026 T01 reading   PASS q=100 grp=19 vi=97.0% exp=73 txMis=0 imgs=0
+2026 T02 listening PASS q=100 grp=23 vi=100.0% exp=70 txMis=0 imgs=6
+2026 T02 reading   PASS q=100 grp=19 vi=98.0% exp=73 txMis=0 imgs=0
+2026 T03 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2026 T03 reading   PASS q=100 grp=19 vi=98.0% exp=78 txMis=0 imgs=0
+2026 T04 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2026 T04 reading   PASS q=100 grp=19 vi=96.0% exp=75 txMis=0 imgs=0
+2026 T05 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2026 T05 reading   PASS q=100 grp=19 vi=94.0% exp=73 txMis=0 imgs=0
+2026 T06 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2026 T06 reading   PASS q=100 grp=19 vi=98.0% exp=74 txMis=0 imgs=0
+2026 T07 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2026 T07 reading   PASS q=100 grp=19 vi=97.0% exp=78 txMis=0 imgs=0
+2026 T08 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2026 T08 reading   PASS q=100 grp=19 vi=96.0% exp=72 txMis=0 imgs=0
+2026 T09 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2026 T09 reading   PASS q=100 grp=19 vi=98.0% exp=76 txMis=0 imgs=0
+2026 T10 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2026 T10 reading   PASS q=100 grp=19 vi=98.0% exp=73 txMis=0 imgs=0
+2027 T01 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2027 T01 reading   PASS q=100 grp=19 vi=97.8% exp=90 txMis=0 imgs=0
+2027 T02 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2027 T02 reading   PASS q=100 grp=19 vi=96.0% exp=95 txMis=0 imgs=0
+2027 T03 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2027 T03 reading   PASS q=100 grp=19 vi=97.0% exp=97 txMis=0 imgs=0
+    ~ Q128: table B vs text cue C (table and green agree; cue is noisy)
+2027 T04 listening PASS q=100 grp=23 vi=98.9% exp=69 txMis=0 imgs=6
+2027 T04 reading   PASS q=100 grp=19 vi=97.0% exp=94 txMis=0 imgs=0
+2027 T05 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2027 T05 reading   PASS q=100 grp=19 vi=96.8% exp=93 txMis=0 imgs=0
+    ~ Q142: table A vs text cue C (table and green agree; cue is noisy)
+2027 T06 listening PASS q=100 grp=23 vi=99.2% exp=69 txMis=0 imgs=6
+2027 T06 reading   PASS q=100 grp=19 vi=98.0% exp=95 txMis=0 imgs=0
+2027 T07 listening PASS q=100 grp=23 vi=100.0% exp=69 txMis=0 imgs=6
+2027 T07 reading   PASS q=100 grp=19 vi=97.0% exp=95 txMis=0 imgs=0
+2027 T08 listening PASS q=100 grp=23 vi=97.9% exp=69 txMis=0 imgs=6
+2027 T08 reading   PASS q=100 grp=19 vi=98.0% exp=94 txMis=0 imgs=0
+    ~ Q118: table C vs text cue B (table and green agree; cue is noisy)
+2027 T09 listening PASS q=100 grp=23 vi=98.7% exp=69 txMis=0 imgs=6
+2027 T09 reading   PASS q=100 grp=19 vi=98.0% exp=93 txMis=0 imgs=0
+2027 T10 listening PASS q=100 grp=23 vi=96.8% exp=69 txMis=0 imgs=6
+2027 T10 reading   PASS q=100 grp=19 vi=98.0% exp=95 txMis=0 imgs=0
+    ~ Q107: table D vs text cue B (table and green agree; cue is noisy)
+    ~ Q185: table C vs text cue B (table and green agree; cue is noisy)
